@@ -3,11 +3,14 @@ ARG VERSION=v0.0.0
 FROM --platform=amd64 golang:bookworm AS buildstage
 ARG IBM_HOME=/opt/ibm/db2
 ARG IBM_DB_HOME=$IBM_HOME/clidriver
+# The installer of the go_ibm_db version in go.mod: upstream master changed the install (2026-12-04)
+COPY go.mod /tmp/go.mod
 RUN set -x && export SHELLOPTS && \
     uname -a && \
     mkdir -p "$IBM_HOME" && \
     cd $IBM_HOME && \
-    git clone https://github.com/ibmdb/go_ibm_db/ && \
+    GO_IBM_DB_VERSION=$(awk '$1 == "github.com/ibmdb/go_ibm_db" {print $2}' /tmp/go.mod) && \
+    git clone --depth 1 --branch "$GO_IBM_DB_VERSION" https://github.com/ibmdb/go_ibm_db/ && \
     go env GOPATH && \
     cd go_ibm_db/installer && \
     go run ./setup.go

@@ -48,7 +48,9 @@ jobs:
         run: |
           mkdir $HOME/goapp
           cd $HOME/goapp
-          git clone https://github.com/ibmdb/go_ibm_db/
+          # The installer of the go_ibm_db version in go.mod: upstream master changed the install (2026-12-04)
+          GO_IBM_DB_VERSION=$(awk '$1 == "github.com/ibmdb/go_ibm_db" {print $2}' "$GITHUB_WORKSPACE/go.mod")
+          git clone --depth 1 --branch "$GO_IBM_DB_VERSION" https://github.com/ibmdb/go_ibm_db/
           go env GOPATH
           cd go_ibm_db/installer
           go run ./setup.go
@@ -102,7 +104,9 @@ jobs:
         run: |
           mkdir $HOME/goapp
           cd $HOME/goapp
-          git clone https://github.com/ibmdb/go_ibm_db/
+          # The installer of the go_ibm_db version in go.mod: upstream master changed the install (2026-12-04)
+          GO_IBM_DB_VERSION=$(awk '$1 == "github.com/ibmdb/go_ibm_db" {print $2}' "$GITHUB_WORKSPACE/go.mod")
+          git clone --depth 1 --branch "$GO_IBM_DB_VERSION" https://github.com/ibmdb/go_ibm_db/
           go env GOPATH
           cd go_ibm_db/installer
           go run ./setup.go
